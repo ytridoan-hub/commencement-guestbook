@@ -13,7 +13,7 @@ export function initInvitation() {
     /* =====================================================================
      * 1. HÌNH ẢNH & CẤU HÌNH MẶC ĐỊNH
      * ===================================================================== */
-    const DEFAULT_ENVELOPE_IMG = '/images/envelope.jpg';
+    const DEFAULT_ENVELOPE_IMG = '/images/cover.jpg';
     const DEFAULT_BOUQUET_IMG = '/images/bouquet.jpg';
 
     const DEFAULT_EVENT = {

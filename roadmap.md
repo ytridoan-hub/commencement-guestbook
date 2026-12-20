@@ -6,3 +6,4 @@
 - [x] Ảnh và thông tin lễ do quản trị đổi được lưu chung trên web cho mọi khách
 - [ ] Giới hạn số lần thử mật khẩu: chờ chủ trang đồng ý
 - [ ] Tải danh sách khách (Google Sheet) lên bản này: chờ chủ trang; sau đó gỡ danh sách mã hóa cũ khỏi mã trang
+- [x] Thay ảnh bìa web bằng ảnh chủ trang gửi
