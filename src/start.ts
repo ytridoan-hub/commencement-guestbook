@@ -1,6 +1,7 @@
 import { createStart, createCsrfMiddleware, createMiddleware } from "@tanstack/react-start";
 
 import { renderErrorPage } from "./lib/error-page";
+import { forwardToHostedBackend, hostedBackendFor } from "./lib/hosted-backend";
 import { attachSupabaseAuth } from "@/integrations/supabase/auth-attacher";
 
 const errorMiddleware = createMiddleware().server(async ({ next }) => {
@@ -25,6 +26,14 @@ const csrfMiddleware = createCsrfMiddleware({
   filter: (ctx) => ctx.handlerType === "serverFn",
 });
 
+// Off Lovable (e.g. Vercel) the database keys are missing, so server-function calls are answered
+// by the Lovable-hosted app instead of failing here.
+const hostedBackendMiddleware = createMiddleware().server(async ({ next, request, handlerType }) => {
+  const base = handlerType === "serverFn" ? hostedBackendFor(process.env) : undefined;
+  if (!base || new URL(request.url).origin === base) return next();
+  return forwardToHostedBackend(request, base);
+});
+
 // requestMiddleware runs on every request; functionMiddleware only on server functions, where
 // client sendContext is unvalidated input. Append to these arrays, never replace them.
 // Enabling Lovable Cloud adds functionMiddleware: [attachSupabaseAuth], the bearer token that
@@ -33,5 +42,5 @@ const csrfMiddleware = createCsrfMiddleware({
 // project did not intentionally replace it.
 export const startInstance = createStart(() => ({
   functionMiddleware: [attachSupabaseAuth],
-  requestMiddleware: [errorMiddleware, csrfMiddleware],
+  requestMiddleware: [errorMiddleware, csrfMiddleware, hostedBackendMiddleware],
 }));

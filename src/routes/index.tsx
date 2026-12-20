@@ -1,10 +1,11 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef } from "react";
 
-import shareImage from "../assets/share-preview.jpg.asset.json";
 import markup from "../invitation/markup.html?raw";
 import { getRequestOrigin } from "../lib/origin.functions";
 
+// Served from public/ so the image exists wherever the app is hosted.
+const SHARE_IMAGE = "/images/share-preview.jpg";
 const TITLE = "Thiệp Mời Tốt Nghiệp • Đặng Tâm Nhã";
 const DESCRIPTION =
   "Thiệp mời dự lễ tốt nghiệp Đặng Tâm Nhã ngày Chủ Nhật 27/12/2026 tại 227 Nguyễn Văn Cừ, Q.5, TP.HCM. Nhập mã mời để xem giờ hẹn riêng và sơ đồ trường.";
@@ -27,10 +28,10 @@ export const Route = createFileRoute("/")({
       { name: "twitter:card", content: "summary_large_image" },
       ...(loaderData
         ? [
-            { property: "og:image", content: `${loaderData.origin}${shareImage.url}` },
+            { property: "og:image", content: `${loaderData.origin}${SHARE_IMAGE}` },
             { property: "og:image:width", content: "1200" },
             { property: "og:image:height", content: "630" },
-            { name: "twitter:image", content: `${loaderData.origin}${shareImage.url}` },
+            { name: "twitter:image", content: `${loaderData.origin}${SHARE_IMAGE}` },
           ]
         : []),
     ],

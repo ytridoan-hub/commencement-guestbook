@@ -33,3 +33,7 @@ use the editor.
 - The home page is a ported single-file invitation: static markup in `src/invitation/markup.html` (injected by `src/routes/index.tsx`) driven by the vanilla DOM script `src/invitation/invitation-script.js`, loaded client-only. Edit those two files rather than rewriting the page in React, so it stays identical to the owner's original design.
 - Guest responses go through server functions in `src/lib/rsvp.functions.ts`; the tables have no client access. Owner-only functions check the management password in `src/lib/admin.server.ts`: the hashed password in `admin_settings` once the owner has changed it in the app, otherwise the `ADMIN_KEY` secret.
 - The shared guest list lives in the `guests` table and is the source of truth once it has rows; the encrypted list bundled in the script is only the fallback while it is empty. Sheet parsing and list merging are pure functions in `src/lib/guest-import.ts` so they stay testable outside the DOM script.
+
+## Hosting outside Lovable
+- The repo must also build and run on Vercel straight from GitHub, so page images live in `public/images/` (not Lovable Assets) and no `vercel.json` overrides the build. Why: asset URLs and database keys exist only on Lovable hosting.
+- Where `SUPABASE_SERVICE_ROLE_KEY` is missing, the request middleware in `src/start.ts` forwards every server-function call to the Lovable-published app (`src/lib/hosted-backend.ts`). Keep that app published, and keep server-function file and export names stable between publishes, since the forwarded call is matched by them.

@@ -4,8 +4,6 @@ import confetti from 'canvas-confetti';
 import { createIcons, ArrowLeft, CalendarHeart, CalendarPlus, Check, ClockAlert, Code2, Copy, Download, Eye, FileDown, FileSpreadsheet, Heart, LogOut, MailOpen, MapPin, Pencil, Phone, PhoneCall, Printer, RotateCcw, Save, Search, Settings2, Trash2, Upload, UserPlus, Users, X } from 'lucide';
 import { saveRsvp, listRsvps, changeAdminPassword, lookupGuest, listGuests, saveGuests } from '../lib/rsvp.functions';
 import { textToRows, htmlToRows, rowsToGuests, mergeGuests, syncGuests } from '../lib/guest-import';
-import envelopeAsset from '../assets/envelope.jpg.asset.json';
-import bouquetAsset from '../assets/bouquet.jpg.asset.json';
 
 const ICONS = { ArrowLeft, CalendarHeart, CalendarPlus, Check, ClockAlert, Code2, Copy, Download, Eye, FileDown, FileSpreadsheet, Heart, LogOut, MailOpen, MapPin, Pencil, Phone, PhoneCall, Printer, RotateCcw, Save, Search, Settings2, Trash2, Upload, UserPlus, Users, X };
 function refreshIcons() { createIcons({ icons: ICONS }); }
@@ -14,8 +12,8 @@ export function initInvitation() {
     /* =====================================================================
      * 1. HÌNH ẢNH & CẤU HÌNH MẶC ĐỊNH
      * ===================================================================== */
-    const DEFAULT_ENVELOPE_IMG = envelopeAsset.url;
-    const DEFAULT_BOUQUET_IMG = bouquetAsset.url;
+    const DEFAULT_ENVELOPE_IMG = '/images/envelope.jpg';
+    const DEFAULT_BOUQUET_IMG = '/images/bouquet.jpg';
 
     const DEFAULT_EVENT = {
       graduateName: 'Đặng Tâm Nhã',
