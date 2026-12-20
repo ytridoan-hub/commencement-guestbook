@@ -36,4 +36,4 @@ use the editor.
 
 ## Hosting outside Lovable
 - The repo must also build and run on Vercel straight from GitHub, so page images live in `public/images/` (not Lovable Assets) and no `vercel.json` overrides the build. Why: asset URLs and database keys exist only on Lovable hosting.
-- Where `SUPABASE_SERVICE_ROLE_KEY` is missing, the request middleware in `src/start.ts` forwards every server-function call to the Lovable-published app (`src/lib/hosted-backend.ts`). Keep that app published, and keep server-function file and export names stable between publishes, since the forwarded call is matched by them.
+- On Vercel (`VERCEL` set) or where `SUPABASE_SERVICE_ROLE_KEY` is missing, the request middleware in `src/start.ts` forwards every server-function call to the Lovable-published app (`src/lib/hosted-backend.ts`). Keep that app published, and keep server-function file and export names stable between publishes, since the forwarded call is matched by them.

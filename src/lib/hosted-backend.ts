@@ -8,6 +8,8 @@ type Env = Record<string, string | undefined>;
 export function hostedBackendFor(env: Env): string | undefined {
   const override = env["HOSTED_BACKEND_URL"]?.trim().replace(/\/+$/, "");
   if (override) return override;
+  // Vercel sets VERCEL itself; a database key typed into its settings is never the real one.
+  if (env["VERCEL"]) return HOSTED_BACKEND_URL;
   return env["SUPABASE_SERVICE_ROLE_KEY"] ? undefined : HOSTED_BACKEND_URL;
 }
 

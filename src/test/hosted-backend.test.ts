@@ -11,6 +11,10 @@ describe("hostedBackendFor", () => {
     expect(hostedBackendFor({})).toBe(HOSTED_BACKEND_URL);
   });
 
+  it("sends calls to the Lovable-hosted app on Vercel even when a database key is set there", () => {
+    expect(hostedBackendFor({ VERCEL: "1", SUPABASE_SERVICE_ROLE_KEY: "k" })).toBe(HOSTED_BACKEND_URL);
+  });
+
   it("honours an explicit address", () => {
     expect(hostedBackendFor({ HOSTED_BACKEND_URL: "https://example.com/" })).toBe("https://example.com");
   });
