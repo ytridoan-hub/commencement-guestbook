@@ -36,6 +36,11 @@ export const openInvitationSchema = z.object({
   code: z.string().trim().min(1).max(64),
   /** "admin" skips the guest lookup: used when the owner's saved session is restored. */
   mode: z.enum(["any", "admin"]).default("any"),
+  /** Key material the browser derived from the code, for the invitations of the original card. */
+  proof: z
+    .string()
+    .regex(/^([0-9a-f]{80})?$/)
+    .default(""),
 });
 
 /** The invitation code a typed value stands for, or null when it cannot be one. */

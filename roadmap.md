@@ -5,5 +5,7 @@
 - [x] Điền 3 số liên hệ (Tâm Nhã, Tuyết Nhi, DVAn)
 - [x] Ảnh và thông tin lễ do quản trị đổi được lưu chung trên web cho mọi khách
 - [ ] Giới hạn số lần thử mật khẩu: chờ chủ trang đồng ý
-- [ ] Tải danh sách khách (Google Sheet) lên bản này: chờ chủ trang; sau đó gỡ danh sách mã hóa cũ khỏi mã trang
+- [x] Gỡ danh sách khách mã hóa khỏi mã trang (chuyển lên máy chủ)
+- [ ] Tải danh sách khách (Google Sheet) lên bản này: chờ chủ trang
 - [x] Thay ảnh bìa web bằng ảnh chủ trang gửi
+- [x] Thay ảnh bó hoa trên thiệp bằng ảnh chủ trang gửi

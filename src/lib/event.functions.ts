@@ -23,7 +23,13 @@ export const openInvitation = createServerFn({ method: "POST" })
       verifyAdminKey(data.code),
       fetchEventDoc(),
     ]);
-    if (guest) return { kind: "guest" as const, guest, event: eventForGuest(doc) };
+    if (guest) return { kind: "guest" as const, guest, hasList: true, event: eventForGuest(doc) };
+    // Until a shared list is uploaded, the invitations of the original card still open.
+    if (!hasList && data.proof && data.mode === "any") {
+      const { findLegacyGuest } = await import("./legacy-guests.server");
+      const legacy = await findLegacyGuest(data.proof);
+      if (legacy) return { kind: "guest" as const, guest: legacy, hasList: false, event: eventForGuest(doc) };
+    }
     if (isAdmin) {
       const { fetchRsvps } = await import("./rsvp.server");
       const [rows, guests] = await Promise.all([fetchRsvps(), fetchGuests()]);

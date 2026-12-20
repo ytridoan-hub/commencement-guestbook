@@ -14,7 +14,7 @@ export function initInvitation() {
      * 1. HÌNH ẢNH & CẤU HÌNH MẶC ĐỊNH
      * ===================================================================== */
     const DEFAULT_ENVELOPE_IMG = '/images/cover.jpg';
-    const DEFAULT_BOUQUET_IMG = '/images/bouquet.jpg';
+    const DEFAULT_BOUQUET_IMG = '/images/portrait.jpg';
 
     const DEFAULT_EVENT = {
       graduateName: 'Đặng Tâm Nhã',
@@ -32,7 +32,9 @@ export function initInvitation() {
       photoEnvDataUrl: ''
     };
 
-    const ENC_GUESTS = {"salt":"q8cf2In3xiHdtYYhloysiA==","iter":200000,"rec":[{"id":"ecab8f951b307c1b","iv":"rHSfJ1ZMpSzxDsnY","ct":"GtWA0pDDajsgahZCTveRwU0b7XxWMq1uLfwsvovCH0sVSwZLyLD9iG8AubGAvB9nXX/bu9C78saqJJ2pEkuiwk1KEiO4xBKTzPsQnDzDEyYBQ+FLLtRqLziFlH/r0Yd+Tqnj2bHYKm5uLBP2nN3oXdF8g8YHCKTI3UNHCLTycZqUSXaEF7bODotRH1a5bq5weU5g8rnBdaeTCSnxGAU5QrxAhX2sVbghnKvFz4l+JP2c8nythoEnS0qQ1eA="},{"id":"ee712a274a9d0d6d","iv":"tvuVJOr8JIubX8KW","ct":"j40STCbOITWiX2/vCPr1lzVjpvKe2fsaZete3fd1zDmn9PPPym6nzYrUbJyJoLclSV9S728bMRV00/WwChwRjImYkXL1l+WylrxiiQ96e+2Q9NZz3ucdUGXsSyabmtiUDZKRsxGGeblKzUUCQuQLufln65iZ34WU9Wqt4pmtlVCFx0qxyXRwcAi0YLt5euK3h6aaVy3TszUbWJ7wMy0="},{"id":"4270c1dd68e1d4cd","iv":"udJ9FeCIehydiyoH","ct":"eE6bcYOEFDW2D8xisVzVrErEmwDDtmIxdR/4QaiAZLKjX/T+ewGexXBCa3Xrs3hbp7S6EPQqoduVkryg6sz0i3UxmXPHqE2kXAEV+hzfg+d4evBJiy5jFhY0pHLnUjtfCT3MYjdLdJttBTvMQh8gC4djyBnvw+5fgRFAptWySBOTjgaqMuPtg/4I8Yp09ZudT/A/F/7NZOthukdZm6etVTnSVaTSMwt4V9g9NIsP5p30N1QWRd7g4W5cNJOKy99IwG5cY83/HiHpyu3Lgl/wCpzYbYTOzGnx1XTiSaPzQwx0tkjAcPONqlNOHSUX9dPXJeh9J028Q44f6n1D+5/p+P96uSffY74="},{"id":"9000ee4e359604e2","iv":"i7rkg28diY0ncoTk","ct":"q/AS8eJZPWL8MsyGaVBBQiU0BS+QkmzPN0nnZoPefGtc48ak79U0qFdcId5Fy4CaILa9E8YzzJYhsotYxdXiC5QFokm2hF0+88uh/XMuBg=="},{"id":"179092e3a5371a01","iv":"RanJ6nOjOnFrCMZr","ct":"/p812gFZKeWHxDHyndjWw4iub/vJkqBcEr5xFINPtThMtq1LUsI/FuwCOKLHjka5f80kWVOkjmOvMyn7MyIH75eMXPvd7/K6hF3wRWj/7HVHLBxuEMRt0Z6W"},{"id":"bb7b2c6df823cb09","iv":"qzw7IPt9Agip+xjr","ct":"Dz2N9XWourYLPV8tP1BW0oFjyNkgTrt93pRbZiITB2fLjLD0Pp4a20LbIJCvdep0JSawdA+GwbN4oGC+z/9nCyXIFqXLRa+60KnLmXereqTIJqQ="},{"id":"5bdfb41001db868b","iv":"QwfhEXAV2zwYkKUa","ct":"jFLbyEzS+hgLg9Daw3ja1rOV5pTUo6rjRcZxDe44d475jerJiJSS+Q8LEEIXP7M5Rio/hv2j0zgO+FWlR1LNrKe8F3AMaMEaUA8ijQ=="},{"id":"2e0bada4189a3992","iv":"zTnIv+hSQqb4BWDk","ct":"8KpTH4Qg+AfZ1bnxL4SiLfEWius1iEYeY0gbEdBeOUBq6S53BvHZ5r4+KB3JrBtIvQFgndNVzhp1TXjW25HMofHofUQ4+a3K7tsRMok="},{"id":"8e1b14cedb1c2614","iv":"5YznrWLk/osKCWul","ct":"SvA1khjWWIIwEFfNi6kRlYFBdAFEFpVTOY2VycOns5/GMDejqam0LKzyLRP3FhZDSbZfK7onWxM9GIzv19EkqGyrytF7ZCQe3vUlQGLzXrWZzA=="},{"id":"aec1687c10bacf4c","iv":"s1vG3ccpn38qE6HX","ct":"WW3IpfyAgt392xmQp3uV0kk8RK7Ov7EcfkI7G95hStYtrbt9zCQNyQIyP8naorTwpNQR0N0nGQK8N7knkbSttC69+KMDZuoWbLnrvlPFj1qs3cl4aa+tlZUWLCS0XAA="},{"id":"b7a2459e72a6d8c4","iv":"K7PCocwP80mXDy6J","ct":"QHpItxaJK7AsAUgN4fVq1rG5pOx3gCqXJ6CX0ra3GC9ttOm97LJgewup119gbcQQjvGZyKSLIq/rxmF3iQ4GdaOXIlYZ9jlZRMnSLIDdIVu9+oxwEXq03vSH9g=="},{"id":"dab62bacc52f628d","iv":"awh9kM6p4YF26d97","ct":"gZsiqco7OnpBQFlcXkWJfJDLP1k7efKOwekMLQAgnYYCkkTH8do8qm/cpy7Pm4HCLaP8dY7O4ki2e971ch/p3pqmt9+ldiTJ3OEybh8eiEU7bMVpklXeR08="},{"id":"56dd192ee9a34eff","iv":"9jj96/uI9sKKRKT4","ct":"16JlNnHwF3MLg3L6UuQc3/lW5agBWD5ed32qJOKKDVsmi632QWg8OrD7HLjewdipCpN5aU9AcGGha6yLz7g10d/RYbBOCHoI5AuHQTQeVohC9K9hWeSMt9vN"},{"id":"508f6f4e3603ab25","iv":"2s6GuiBWs+x/IAOO","ct":"7vFbjQmUBGTt9i/jBATobaSdt5OlVsLFQ9NItxhaNL0cBOqaJEw+vuLXKAst35AI/7Geun0oNKuzdPIYHvt4VznF0QIEYdpPW20fpwNP+Hzglw=="},{"id":"7b0a22693698f841","iv":"djW8HTWgtDD/X6Sg","ct":"vduI2tgmBFh/KaIOKvm3isAuwTIdS6miMEk1pormtUzztblG3GNXQhgPnOhZQQLVa3A8L5dX0wBns7hZD2N9EuJhfLd/xrbP/ZK3uu22l+PVTA=="},{"id":"9d1b1084d8abd754","iv":"b6S0ptXFdnKx1PaG","ct":"2EIQ7Kw/7TYz7EpSVTAgzNQtYSPE+D10Q4N+NkuDyVsWATCfeuIhYtf62isYJr9uu3vhWDsZoDRSWGGr/BufN2PjW7gyw0enrCAe60YXZI2HHg=="},{"id":"f11675f7a1303942","iv":"0VmhgLkMgpyS4tCo","ct":"JvdCqFEPa8DtiydmIuY6b3vpmMwPJw2O8/3r/OpKAcISK6Mpmp/x7HpirF1JRHOkAKcCo8o9WH0I7H2ZBVnryANOnaf8fhrWi00="},{"id":"42611818e4f25325","iv":"QTkUWLBM4hzrTRr9","ct":"ARVkp6xNP7K/zl5XqxTFsxv24dai2KmXu9hDt3woZLAWsY70lVGGSZJ5+HNRQbjs+Py8TUOmXqhowakcalgJiY775IgPfBy1/5B4dN2b60GFSHZ1Kw=="},{"id":"611fcf3512c0e8c9","iv":"QPRQk7h3626u/F/8","ct":"6P+tUOp8KeZsRSEtvigWNwYO2anUEDt9wIHU6E0F1x45cwS4hoKprZKIGwPrABNouOdc+QAv1LOE2hqh2Qf50fAETvvoV5HQSeNEPZCt41E="},{"id":"09e0eda31c1a68e7","iv":"jPlKxUBGiMRztf+O","ct":"4nD71e+mJAPtwNiEkkMGX7kWCr02nHdPInS71OVycSJ40wrk/Si0YvkZHROazcSUdPRLR2pcHYvMXF2b7SMqPM1OG8/KujCbyf5isfpHBvA="},{"id":"002901d271043097","iv":"XAsl+rmnujbo8bTs","ct":"Kb9Kk/6HIkp7IRKiuUQy0qMV0NslUWXMC68+l09g2DvswZm4f3VeS9YuuZXkL6Mso1cxk7Y3qc9PaEHFNG5NTMk0hMhtwGpk4QQX9+nsyHq+"},{"id":"66439f1e7f87a2d4","iv":"uUOy6wPjoryRq8YG","ct":"zf8sopkSUtEOPtpPk5c/4C8S3AX9d+KecA4+z2ltg7CUai9FbjC1dfgMg6gqWpA7GSfzyYOdy209HX+z7gvthNuT9q38d5TscafR0L9qmrcHOCakh4cmB10="},{"id":"6b91c27d41ece019","iv":"X9NqquRKBWAcu1pX","ct":"GaCiPzYWAl6pnwbA6opcT4WFynUKZZ+SRNXglIpQCPBxJvmFyvk9oxc4K/KyamdDjUUwaPkdW+tu6aFwRA+3vIuvem1PmUpYVhS3uYPlf4/vnSZpf4TH"},{"id":"55d29755fd62d74e","iv":"Tz+/PwAx1F49rp6Y","ct":"HY99CqwQ+HJ97C/rIdD9NYePmSiphRFOZbiQP4BVoUxeSHvneBJfnpmVokV0vN04oZfZYVWGNglYOk1AEOSRfzuW9PPoslQWO5VLJ4zhOUai"},{"id":"1638d2771cd2b935","iv":"g97tOofr6ssbAPrw","ct":"pSvdQtlHFxgHlRJC36PqzoGeXRbf9VlIt4uXftf6JvzyUEcRYRqFy2HNEagBrSb+PTrECWTu/daRqSwts1Hl3sUBqszaCO9Xbv6sM3vEGib5xji53q5r"},{"id":"3c50e57ad0cb8203","iv":"p2hQiUtgO8MBfa0a","ct":"ixNxtY34lLmgiWjBPp/KXvMb/RnNMNdtNdJb9KS7kuVY1u4CUjrNol1oAE2B4xNMRgnhXgjd3COa6JQOmXDkoLS+/+xKD/ZItDHumBDSAnmkcOSc9A=="},{"id":"fa24f99031919739","iv":"fdQ1BWfRSeD+7Hh8","ct":"Rw/2QhsBdDNo0z67dyk8rPDPpmu20tSn1zN7sMtyUmNk0cw5P8kEQ7ZQ3czZbRCGZKb82SQlusA9aUUEmqV4UST19q4yJG1reDKGmYjX9qD86g=="},{"id":"960c50ae038776de","iv":"Evijqbp8zqtN/B3Z","ct":"0xkxvRCB9dW81SQrKMp5Db7NSdtfa6jzSNFcR4QFusPhz5e08jvTl2n7XCMzfj5oeJ9sS5RAMy7bMTVlY8/SOh/5n0mHecIAu3yJJPTEJvA="},{"id":"f2335d545d1a83ab","iv":"DQeVw8dqV6vApU6k","ct":"VXSlwbuZN+L77EjmSfL2/aNZwcASeSQt0xDIt8sk0qvmqqUL3MmBxDiiIBrmO+Q0r9vhtFkCX0ADFFWoBcV80LSJlfSP2euw4D+MWkWlyIgKypQY"},{"id":"3002d596325024a2","iv":"thOVPuvecgSeoyZt","ct":"K8rs9eqQO43O9LWXurfXZp5Kl0YcBuHP1PREY/ddzAVVluHuWiKXKnjCQTv6IuoZIbgql0AVhaHR9vWstg4YWlD1lwoqBk1OprkI+LkqMU4="},{"id":"f932e60c833a04dc","iv":"rWBRtRcczRMPJ1ek","ct":"KWreezNz8Me+Dv3X5+4ct0qUPhycw8AlIsQsHUCcQGrhrP/leEkHd4YnDo+sX5QC5fYEVBZRVpE9FInwUhpCtelfkWpAhylF+7R03YVF5IrZnmnT4xC6VSQ2"},{"id":"8626530f05bf266b","iv":"jYKXUBf58HJqwhaB","ct":"ePFhApc6hCncCqPLASDECY0BbwC+sYdNVwXwFyU1/9ar91SiMx92CzuJl8Qqsoy2SuvVTCO7VF4XncwDNUjqhG3tmpi3HFMzL/lGCE2SMYTzwTIgC7I9Ng=="},{"id":"68dd76c0b3d5771c","iv":"Td3gPR0/xRV8mH1l","ct":"mjeP1DwQ7NZrG+9HY9FkjE5pS8ZuOATPz0MLhSVpWDzyY9Pt0AwlJaxMBsftvIlS+pXfe7jIV2hhiVME0m930lvPGU7DhjzUtLLY/CIQaRoQzjsQguCFGiiJDWnY"},{"id":"3c0a6b62a065b9cb","iv":"Bzj8FXX3+No/Od43","ct":"d3ZmD4IYNEXQWDByBVuZs2nqxr0Oghd2xabo7fNSkz9MCkVLluZWj8rpFQbAJ8sLMiZnT4QpvXSx377fEFQv0PEkXNH6nLS82D5cQ0JO8v2G3qc="},{"id":"9e3e5f0a4970d353","iv":"0kWpOfo8BNWS+0Mr","ct":"gmXwKqUisBn9sbHvBlVDFg0/N/aA2J82uJlx8NzFc0hs0nmZv4zxV7Xczk8ahT3f+PfSom2fg/v8yW7QMZYs9Qyh1zR6qF2JtRx1zmYjkEwDkdayQC4dBQ=="},{"id":"d7188153420f7d3e","iv":"s4lnyksiC0AgrM/D","ct":"/WBlkT8fbm2bP4FmpuyezbzAH3ua7GVAhH+Nh6ZodRRRDebyFDbaKljWFvObzRg868mWOCfnkxo4SOcseKiQ0936XoojB/u+TlLWNG1eIgcKMw=="},{"id":"50f6e16fe06a9cf2","iv":"x+vUxWVgXxsMQ6sI","ct":"N975PiUAKjHJcmMrnt35Yobr9GhTGR4iOdTen8rpuN7Fc8CWerNWQCspRveXDDbsRV4MPlrtcKDvQVYLBMnOIF3tyR5NoI+mcIjffVGcCqaP5A=="},{"id":"ebf24517c2736aca","iv":"JBKeqMIqHFC3L8wI","ct":"uRXRz6aaj1rXYSrii0G9rd6MLRQQfqEE6RC7m7Np+ddte2GB8yVqel6ywMqHAe1Lm3D2HIi4Qd2bp4q562aN6UU9Tg+oPYRc3N0k/w=="},{"id":"176997ab533de5dc","iv":"De6IjQc3VzeWlXpp","ct":"wS590EVEU87GG6Li3etka0kkdc/9bG/N4wn1LrQDAkuJjVXTPVEl+GxydqP6dCyCDAuAraiD/8SYShnuoykxexVQDlHlvvyyEAoL2bQyUOh8"},{"id":"8aa0b7df5003e679","iv":"My4jTm4KBUucPkRp","ct":"lMmgIANW88sWNuGc5AW3u/fGe9In9I/RVndkQ5K0r1IqzdLahRv2hksj8TxITsBPgpYlWeJ2sQAeyGBi/YKGJXr5PzC9UiIYfkAWETMZGdpA"},{"id":"9f66d817e1bf067a","iv":"Q7c5tcOFQ1LCl1sE","ct":"mdgg4XVhovEQlQlOpJYZJoZXVilQGFr5AiuX/bPYgGEjA+KsE7ggxbYtZeWaGm9ffO9FBwmocnIRjk0v+gcGbFYDtcSPsmEXwjNhNBOrZ0ME"},{"id":"8d1c8b4cb89ac29d","iv":"t1XbX755xkVv8JxU","ct":"pI1uixGJggWbbIrp0Qdnddz0jYhbcvSVVZno+BgxoHk82GmHa/5WYC180CpibMun4p/YWqDw9ic/AmIwnSWnH8cF9Qj5VBjL83Xtz7s="},{"id":"5f1bc76111fc7715","iv":"8jsuZt1yi2GH/6/I","ct":"Nn/1c9Je3cZhhi9SFhQenWymFy/bGOQ95ShR1/VtcbR+kleoFj6vkCXR0eLzjpeixQ/l0y9cTPVMA7rXm4GIMblkOiZT1NV8ESlI6ZrN"},{"id":"baa63b10ff09197c","iv":"SF6la9e6Q+45ICNq","ct":"sAG3x0hlvVlsqyPNUt46trJznxWVmg5i831uXnI7wrIZUYKBudYxDvYmbT54tQxCelP9WXaLyiPZxIr7kbHcRc/ZQcQ1PxGRgxdx"},{"id":"0c15a7dee6518c79","iv":"bF1n+mqw31vyoz5N","ct":"wjJwjNkqq6fCsks8rs7/DDFo9YIxvnhjyMPEEjIbl6AyG24ljgAYhOr1iY1otLeQPAhMOoMtLr5Fs5dZ95yV7pM59EfuBy8sYFJPW/qx"},{"id":"d605d76ba2884f27","iv":"8gxx1+FptLEzZ+5l","ct":"4sRIwFuQSI9NU1NusMbgZwBI/3zAcf2UFDhSYLZLlGdTAUNjVPcYdf6Dq9chUEAuqbgIN/8PgPREdi92pNrASP5yJSAD38obWqpKHaytnjrncw=="},{"id":"387179ef17dc06d0","iv":"YFHgjSjLmPRHtYoM","ct":"+eeGNcU5eWjbbNdN/xcJCx5Oi3t4qbx6AZ85hb7RgM7ONJLw0RXk0+eGrwRRQls39n5muLexgouAC9IzAyDQlmBXw5JHMhoPTaDl6RsUZQ6I"},{"id":"bc48a03cd048b77d","iv":"FeLeXxiIM3+wDWcb","ct":"xPG0kci3JkQ4jQYHDE+TYRJzvYSZaNNiYEuZo7aKslk1dfMR/0jA8MsRZ6Wl3l7FCYCjL+xDHE2JBX3Hk8T/ejbOpS1NOBOdIDB49c2wDQcuBA=="},{"id":"e5e5945d32cae0ee","iv":"JeJhrBa6h9e/U3Gm","ct":"tl8ZOQNuUEvl5blhL4zsZXcCSl0G3R0ZU7sFGq0tp/y4j4+zp3m/qOP5McWhBzt4gUogfsQiJY+mM257OBTp0W7E+iTUAExS1Uw/3E3iYuYkYsM="},{"id":"d6b6565008ee2172","iv":"TSfUp2Veb341MuCx","ct":"vDs6jxkwtcLoQeMJ8zblJ2FiQsV7yVb1K1Db0sH8NM/5WyAGcSrQm6kNEz4g4jf6a+4ZyyJz9AzntdLpJN4OUPBe5KJlKbHT2FjcP1fg6racLUAlDg=="},{"id":"a9783af3a8db6b28","iv":"vpi5T9/c8eyJ+VoG","ct":"w/Yfo9A9HWT1sKSshsE4FZfBT/nPF1kbw9+sZ3NLMtjz46+2akGhTkXa2o0KPmNtzoFnVJFI5ccV3/rxWk58Wu6WHWhcLXsoY8ir"},{"id":"81eece8f8a9d9c08","iv":"f0NpvtpZsMOABNOD","ct":"vKLbRgPirNVjTjCeBmjcwUv4w/1IJ4Eu2eLlUXEzC7I4qAu3ST8c+v6y8ZEbkUO1PK3M0CwBHymW2+6DEyfg3Zz5Mcdkr0goxOCdB1EmpvQDHt+6plkZ0hjztvFd9A=="}]};
+    // Danh sách khách của thiệp gốc nằm trên máy chủ; trình duyệt chỉ giữ thông số để tạo khóa từ mã mời.
+    const LEGACY_KDF = {"salt": "q8cf2In3xiHdtYYhloysiA==", "iter": 200000};
+    const LEGACY_GUEST_COUNT = 52;
     const DEFAULT_GUESTS = [];
 
     // ====== KẾT NỐI KHO LƯU TRỮ BÊN THỨ BA (tùy chọn) ======
@@ -133,21 +135,15 @@ export function initInvitation() {
       });
     }
 
-    async function decryptGuest(code) {
+    // Tạo khóa từ mã mời: máy chủ chỉ trả thiệp khi khóa này mở được đúng một thiệp gốc.
+    async function legacyProof(code) {
       try {
-        if (!window.crypto || !crypto.subtle) return null;
-        const enc = new TextEncoder();
-        const b64 = t => Uint8Array.from(atob(t), c => c.charCodeAt(0));
-        const km = await crypto.subtle.importKey('raw', enc.encode(code), 'PBKDF2', false, ['deriveBits']);
-        const bits = new Uint8Array(await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: b64(ENC_GUESTS.salt), iterations: ENC_GUESTS.iter }, km, 320));
-        const id = Array.from(bits.slice(0, 8)).map(b => b.toString(16).padStart(2, '0')).join('');
-        const rec = ENC_GUESTS.rec.find(r => r.id === id);
-        if (!rec) return null;
-        const key = await crypto.subtle.importKey('raw', bits.slice(8, 40), 'AES-GCM', false, ['decrypt']);
-        const pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64(rec.iv) }, key, b64(rec.ct));
-        const o = JSON.parse(new TextDecoder().decode(pt));
-        return { code: o.c, name: o.n, time: o.t, note: o.o || '', rsvp: rsvpMap[o.c] || null };
-      } catch (e) { return null; }
+        if (!code || !window.crypto || !crypto.subtle) return '';
+        const km = await crypto.subtle.importKey('raw', new TextEncoder().encode(code), 'PBKDF2', false, ['deriveBits']);
+        const salt = Uint8Array.from(atob(LEGACY_KDF.salt), c => c.charCodeAt(0));
+        const bits = new Uint8Array(await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt, iterations: LEGACY_KDF.iter }, km, 320));
+        return Array.from(bits).map(b => b.toString(16).padStart(2, '0')).join('');
+      } catch (e) { return ''; }
     }
 
     async function openInvitationByCode(rawCode) {
@@ -169,9 +165,9 @@ export function initInvitation() {
       if (!found) {
         const rawKey = String(rawCode || '').trim().slice(0, 64);
         let r = null;
-        try { r = await openInvitation({ data: { code: rawKey } }); } catch (e) {}
+        try { r = await openInvitation({ data: { code: rawKey, proof: await legacyProof(code) } }); } catch (e) {}
         if (r && r.kind === 'guest') {
-          sharedListOn = true;
+          sharedListOn = !!r.hasList;
           applyServerEvent(r.event);
           found = { ...r.guest, rsvp: rsvpMap[r.guest.code] || null };
         } else if (r && r.kind === 'admin') {
@@ -182,8 +178,6 @@ export function initInvitation() {
           return;
         } else {
           if (r) sharedListOn = !!r.hasList;
-          // Khi đã có danh sách tải lên từ file thì chỉ danh sách đó có hiệu lực
-          if (!sharedListOn) found = await decryptGuest(code);
         }
       }
       if (!found) {
@@ -465,7 +459,7 @@ export function initInvitation() {
 
       if (filtered.length === 0) {
         tbody.innerHTML = guests.length === 0
-          ? `<tr><td colspan="5" class="px-4 py-6 text-center text-muted text-xs sm:text-sm leading-relaxed">Chưa có danh sách khách trên web.<br>${ENC_GUESTS.rec.length} khách có sẵn trong thiệp gốc vẫn mở thiệp được bằng mã của họ, nhưng thông tin của từng người bị khóa bằng chính mã mời nên không hiện ở đây.<br>Để xem và sửa, bạn tải file Google Sheet lên ở thẻ <strong>Nhập / Xuất file</strong>.</td></tr>`
+          ? `<tr><td colspan="5" class="px-4 py-6 text-center text-muted text-xs sm:text-sm leading-relaxed">Chưa có danh sách khách trên web.<br>${LEGACY_GUEST_COUNT} khách có sẵn trong thiệp gốc vẫn mở thiệp được bằng mã của họ, nhưng thông tin của từng người bị khóa bằng chính mã mời nên không hiện ở đây.<br>Để xem và sửa, bạn tải file Google Sheet lên ở thẻ <strong>Nhập / Xuất file</strong>.</td></tr>`
           : '<tr><td colspan="5" class="px-4 py-6 text-center text-muted text-xs sm:text-sm">Không có khách mời nào phù hợp.</td></tr>';
         return;
       }
@@ -647,7 +641,7 @@ export function initInvitation() {
       if (!stats) return;
       const rows = rsvpLatest();
       const yes = rows.filter(r => r.status === 'yes').length, no = rows.filter(r => r.status === 'no').length;
-      const total = Math.max(guests.length || ENC_GUESTS.rec.length, rows.length);
+      const total = Math.max(guests.length || LEGACY_GUEST_COUNT, rows.length);
       const box = (n, label, cls) => `<div class="rounded-xl border p-3 text-center ${cls}"><p class="text-2xl font-bold">${n}</p><p class="text-[11px] font-semibold">${label}</p></div>`;
       stats.innerHTML = box(yes, 'Sẽ đến', 'bg-limepastel/50 border-sage/40 text-olive') + box(no, 'Không đến được', 'bg-white border-sage/30 text-muted') + box(Math.max(total - yes - no, 0), 'Chưa trả lời', 'bg-creamivory/70 border-sage/30 text-ink');
       if (!backendOn()) {
@@ -1441,7 +1435,7 @@ export function initInvitation() {
           });
         });
       }
-      bindPhoto('photoFileInput', 'removePhotoBtn', 'photoDataUrl', 'photo', 900, 'Đã cập nhật ảnh Polaroid!', 'Đã chuyển về ảnh hoa mặc định.');
+      bindPhoto('photoFileInput', 'removePhotoBtn', 'photoDataUrl', 'photo', 900, 'Đã cập nhật ảnh Polaroid!', 'Đã chuyển về ảnh mặc định.');
       bindPhoto('envFileInput', 'removeEnvBtn', 'photoEnvDataUrl', 'envelope', 1200, 'Đã cập nhật ảnh phong bì!', 'Đã chuyển về ảnh phong bì mặc định.');
 
       document.getElementById('downloadSampleCsvBtn').addEventListener('click', () => { exportCSV([{ code: 'VIDU1', name: 'Nguyễn Văn A', time: '10:30 – 12:00', note: 'Lời nhắn riêng cho A' }, { code: 'VIDU2', name: 'Trần Thị B', time: '11:30 – 13:00', note: '' }], 'mau_danh_sach_khach_moi_27_12.csv'); showToast('Đã tải file mẫu CSV!'); });
