@@ -36,6 +36,25 @@ export type Database = {
         }
         Relationships: []
       }
+      event_settings: {
+        Row: {
+          data: NonNullable<Json>
+          id: boolean
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          data?: NonNullable<Json>
+          id?: boolean
+          updated_at?: string
+        }
+        Update: {
+          data?: NonNullable<Json>
+          id?: boolean
+          updated_at?: string
+        }
+        Relationships: []
+      }
       guests: {
         Row: {
           code: string

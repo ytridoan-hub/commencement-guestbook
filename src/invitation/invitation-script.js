@@ -2,7 +2,8 @@
 // Runs in the browser only; loaded with a dynamic import from the route.
 import confetti from 'canvas-confetti';
 import { createIcons, ArrowLeft, CalendarHeart, CalendarPlus, Check, ClockAlert, Code2, Copy, Download, Eye, FileDown, FileSpreadsheet, Heart, LogOut, MailOpen, MapPin, Pencil, Phone, PhoneCall, Printer, RotateCcw, Save, Search, Settings2, Trash2, Upload, UserPlus, Users, X } from 'lucide';
-import { saveRsvp, listRsvps, changeAdminPassword, lookupGuest, listGuests, saveGuests } from '../lib/rsvp.functions';
+import { saveRsvp, listRsvps, changeAdminPassword, listGuests, saveGuests } from '../lib/rsvp.functions';
+import { openInvitation, getGateEvent, saveEvent, saveEventPhoto } from '../lib/event.functions';
 import { textToRows, htmlToRows, rowsToGuests, mergeGuests, syncGuests } from '../lib/guest-import';
 
 const ICONS = { ArrowLeft, CalendarHeart, CalendarPlus, Check, ClockAlert, Code2, Copy, Download, Eye, FileDown, FileSpreadsheet, Heart, LogOut, MailOpen, MapPin, Pencil, Phone, PhoneCall, Printer, RotateCcw, Save, Search, Settings2, Trash2, Upload, UserPlus, Users, X };
@@ -25,6 +26,8 @@ export function initInvitation() {
       hostPhone: '',
       supportName: '',
       supportPhone: '',
+      support2Name: '',
+      support2Phone: '',
       photoDataUrl: '',
       photoEnvDataUrl: ''
     };
@@ -162,24 +165,25 @@ export function initInvitation() {
       }
 
       let found = guests.find(g => normalizeCode(g.code) === code);
-      // Danh sách khách dùng chung (tải lên từ file) được ưu tiên hơn danh sách có sẵn trong thiệp
-      if (!found && code.length <= 20) {
-        try {
-          const r = await lookupGuest({ data: { code } });
-          if (r && r.guest) found = { ...r.guest, rsvp: rsvpMap[r.guest.code] || null };
-          sharedListOn = !!(r && r.hasList);
-        } catch (e) {}
-      }
-      // Khi đã có danh sách tải lên từ file thì chỉ danh sách đó có hiệu lực
-      if (!found && !sharedListOn) found = await decryptGuest(code);
-      // Chủ lễ nhập mật khẩu quản trị vào ô mã mời để vào thẳng phần quản trị
+      // Một lượt gọi duy nhất: máy chủ trả về thiệp của khách, hoặc dữ liệu quản trị nếu đó là mật khẩu quản trị.
       if (!found) {
-        const rawKey = String(rawCode || '').trim();
-        if (rawKey && await tryUnlock(rawKey, true)) {
+        const rawKey = String(rawCode || '').trim().slice(0, 64);
+        let r = null;
+        try { r = await openInvitation({ data: { code: rawKey } }); } catch (e) {}
+        if (r && r.kind === 'guest') {
+          sharedListOn = true;
+          applyServerEvent(r.event);
+          found = { ...r.guest, rsvp: rsvpMap[r.guest.code] || null };
+        } else if (r && r.kind === 'admin') {
+          applyAdminSession(rawKey, r);
           errorEl.classList.add('hidden');
           document.getElementById('codeInput').value = '';
           openAdminModal();
           return;
+        } else {
+          if (r) sharedListOn = !!r.hasList;
+          // Khi đã có danh sách tải lên từ file thì chỉ danh sách đó có hiệu lực
+          if (!sharedListOn) found = await decryptGuest(code);
         }
       }
       if (!found) {
@@ -231,6 +235,15 @@ export function initInvitation() {
           name: (eventData.supportName && eventData.supportName.trim()) || 'Hỗ trợ lễ tốt nghiệp',
           phone: eventData.supportPhone.trim(),
           digits: supportDigits
+        });
+      }
+
+      if (eventData.support2Phone && eventData.support2Phone.trim()) {
+        items.push({
+          role: 'Người hỗ trợ đón khách',
+          name: (eventData.support2Name && eventData.support2Name.trim()) || 'Hỗ trợ lễ tốt nghiệp',
+          phone: eventData.support2Phone.trim(),
+          digits: sanitizePhoneDigits(eventData.support2Phone)
         });
       }
 
@@ -542,6 +555,32 @@ export function initInvitation() {
       document.getElementById('eHostPhone').value = eventData.hostPhone || '';
       document.getElementById('eSupportName').value = eventData.supportName || '';
       document.getElementById('eSupportPhone').value = eventData.supportPhone || '';
+      document.getElementById('eSupport2Name').value = eventData.support2Name || '';
+      document.getElementById('eSupport2Phone').value = eventData.support2Phone || '';
+    }
+
+    // Thông tin lễ và ảnh lưu chung trên web: bản trên máy chỉ là bản nhớ tạm để hiện nhanh.
+    function applyServerEvent(ev) {
+      if (!ev) return;
+      Object.keys(ev).forEach(k => { if (typeof ev[k] === 'string' && (ev[k] || k in DEFAULT_EVENT)) eventData[k] = ev[k] || DEFAULT_EVENT[k] || ''; });
+      saveStorage(STORAGE_KEY_EVENT, eventData);
+      applyImages();
+    }
+    function eventTextPayload() {
+      const t = k => String(eventData[k] || '').trim();
+      return { graduateName: t('graduateName').slice(0, 120), dateDisplay: t('dateDisplay').slice(0, 80), location: t('location').slice(0, 200), address: t('address').slice(0, 300), message: t('message').slice(0, 4000), hostPhone: t('hostPhone').slice(0, 30), supportName: t('supportName').slice(0, 80), supportPhone: t('supportPhone').slice(0, 30), support2Name: t('support2Name').slice(0, 80), support2Phone: t('support2Phone').slice(0, 30) };
+    }
+    async function pushEventToCloud() {
+      if (!adminKey) return false;
+      let r = null;
+      try { r = await saveEvent({ data: { key: adminKey, event: eventTextPayload() } }); } catch (e) {}
+      return !!(r && r.ok);
+    }
+    async function pushPhotoToCloud(kind, dataUrl) {
+      if (!adminKey) return null;
+      let r = null;
+      try { r = await saveEventPhoto({ data: { key: adminKey, kind, dataUrl } }); } catch (e) {}
+      return r && r.ok ? r.url : null;
     }
 
     function splitCsvLine(line, sep) {
@@ -690,15 +729,24 @@ export function initInvitation() {
       showToast('Đã đăng xuất quản trị.');
     }
 
-    async function tryUnlock(key, silent) {
-      if (!backendOn()) { if (!silent) setKeyErr('Chưa cấu hình kho lưu trữ (BACKEND.endpoint).'); return false; }
-      const rows = await backendList(key);
-      if (rows === null) { if (!silent) setKeyErr('Khóa không đúng hoặc không kết nối được.'); return false; }
+    function applyAdminSession(key, r) {
       adminKey = key; try { sessionStorage.setItem('tamnha_admin_key', key); } catch (e) {}
-      rsvpRows = rows; isOwner = true;
-      await loadCloudGuests(key);
+      rsvpRows = r.rows || []; isOwner = true;
+      if (r.guests && r.guests.length > 0) {
+        guests = r.guests.map(g => ({ ...g, rsvp: rsvpMap[g.code] || null }));
+        saveStorage(STORAGE_KEY_GUESTS, guests);
+      }
+      cloudGuestsReady = true;
+      applyServerEvent(r.event);
+      fillEventForm(); renderAdminTable(); renderDemoCodes(); renderRsvpPanel(); renderContacts();
       document.getElementById('adminBar').style.display = '';
       document.getElementById('adminKeyModal').classList.add('hidden');
+    }
+    async function tryUnlock(key, silent) {
+      let r = null;
+      try { if (key) r = await openInvitation({ data: { code: String(key).slice(0, 64), mode: 'admin' } }); } catch (e) {}
+      if (!(r && r.kind === 'admin')) { if (!silent) setKeyErr('Khóa không đúng hoặc không kết nối được.'); return false; }
+      applyAdminSession(key, r);
       if (!silent) openAdminModal();
       return true;
     }
@@ -836,6 +884,7 @@ export function initInvitation() {
       function loadImageSafe(src) {
         return new Promise((resolve) => {
           const img = new Image();
+          if (/^https?:/i.test(src)) img.crossOrigin = 'anonymous';
           img.onload = () => resolve(img);
           img.onerror = () => resolve(null);
           img.src = src;
@@ -1249,6 +1298,9 @@ export function initInvitation() {
             const sName = (eventData.supportName && eventData.supportName.trim()) || 'Hỗ trợ';
             contactParts.push(`${sName}: ${eventData.supportPhone.trim()}`);
           }
+          if (eventData.support2Phone && eventData.support2Phone.trim()) {
+            contactParts.push(`${(eventData.support2Name && eventData.support2Name.trim()) || 'Hỗ trợ'}: ${eventData.support2Phone.trim()}`);
+          }
           ctx.textAlign = 'center';
           if (contactParts.length > 0) {
             ctx.fillStyle = '#F9E280';
@@ -1352,7 +1404,7 @@ export function initInvitation() {
         }
       });
 
-      function bindPhoto(inputId, removeId, key, maxDim, okMsg, resetMsg) {
+      function bindPhoto(inputId, removeId, key, kind, maxDim, okMsg, resetMsg) {
         document.getElementById(inputId).addEventListener('change', e => {
           const file = e.target.files && e.target.files[0]; if (!file) return;
           const reader = new FileReader();
@@ -1367,10 +1419,15 @@ export function initInvitation() {
               const c = document.createElement('canvas');
               c.width = w; c.height = h;
               c.getContext('2d').drawImage(img, 0, 0, w, h);
-              eventData[key] = c.toDataURL('image/jpeg', 0.82);
-              saveStorage(STORAGE_KEY_EVENT, eventData);
-              applyImages();
-              showToast(okMsg);
+              const dataUrl = c.toDataURL('image/jpeg', 0.82);
+              showToast('Đang lưu ảnh lên web…');
+              pushPhotoToCloud(kind, dataUrl).then(url => {
+                if (url === null) { showToast('Chưa lưu được ảnh lên web, bạn thử lại nhé!', 'error'); return; }
+                eventData[key] = url;
+                saveStorage(STORAGE_KEY_EVENT, eventData);
+                applyImages();
+                showToast(okMsg);
+              });
             };
             img.onerror = () => showToast('File ảnh không hợp lệ.', 'error');
             img.src = ev.target.result;
@@ -1378,11 +1435,14 @@ export function initInvitation() {
           reader.readAsDataURL(file); e.target.value = '';
         });
         document.getElementById(removeId).addEventListener('click', () => {
-          eventData[key] = ''; saveStorage(STORAGE_KEY_EVENT, eventData); applyImages(); showToast(resetMsg);
+          pushPhotoToCloud(kind, '').then(url => {
+            if (url === null) { showToast('Chưa lưu được thay đổi lên web, bạn thử lại nhé!', 'error'); return; }
+            eventData[key] = ''; saveStorage(STORAGE_KEY_EVENT, eventData); applyImages(); showToast(resetMsg);
+          });
         });
       }
-      bindPhoto('photoFileInput', 'removePhotoBtn', 'photoDataUrl', 900, 'Đã cập nhật ảnh Polaroid!', 'Đã chuyển về ảnh hoa mặc định.');
-      bindPhoto('envFileInput', 'removeEnvBtn', 'photoEnvDataUrl', 1200, 'Đã cập nhật ảnh phong bì!', 'Đã chuyển về ảnh phong bì mặc định.');
+      bindPhoto('photoFileInput', 'removePhotoBtn', 'photoDataUrl', 'photo', 900, 'Đã cập nhật ảnh Polaroid!', 'Đã chuyển về ảnh hoa mặc định.');
+      bindPhoto('envFileInput', 'removeEnvBtn', 'photoEnvDataUrl', 'envelope', 1200, 'Đã cập nhật ảnh phong bì!', 'Đã chuyển về ảnh phong bì mặc định.');
 
       document.getElementById('downloadSampleCsvBtn').addEventListener('click', () => { exportCSV([{ code: 'VIDU1', name: 'Nguyễn Văn A', time: '10:30 – 12:00', note: 'Lời nhắn riêng cho A' }, { code: 'VIDU2', name: 'Trần Thị B', time: '11:30 – 13:00', note: '' }], 'mau_danh_sach_khach_moi_27_12.csv'); showToast('Đã tải file mẫu CSV!'); });
       document.getElementById('importMergeBtn').addEventListener('click', () => applyBulkImport('merge'));
@@ -1413,6 +1473,7 @@ export function initInvitation() {
         btn.classList.remove('ring-2', 'ring-rose-400');
         guests = DEFAULT_GUESTS.map(g => ({ ...g })); eventData = { ...DEFAULT_EVENT };
         saveGuestsEverywhere(); saveStorage(STORAGE_KEY_EVENT, eventData);
+        pushEventToCloud(); pushPhotoToCloud('photo', ''); pushPhotoToCloud('envelope', '');
         renderAdminTable(); renderDemoCodes(); fillEventForm(); applyImages(); renderContacts();
         if (currentGuest) {
           currentGuest = guests[0] || null;
@@ -1436,11 +1497,16 @@ export function initInvitation() {
         eventData.hostPhone = document.getElementById('eHostPhone').value.trim();
         eventData.supportName = document.getElementById('eSupportName').value.trim();
         eventData.supportPhone = document.getElementById('eSupportPhone').value.trim();
+        eventData.support2Name = document.getElementById('eSupport2Name').value.trim();
+        eventData.support2Phone = document.getElementById('eSupport2Phone').value.trim();
         saveStorage(STORAGE_KEY_EVENT, eventData);
         renderContacts();
         if (currentGuest) renderInvitationCard(currentGuest);
-        showToast('Đã lưu thông tin lễ tốt nghiệp!');
+        pushEventToCloud().then(ok => ok ? showToast('Đã lưu thông tin lễ tốt nghiệp cho mọi khách!') : showToast('Chưa lưu được lên web, bạn thử lại nhé!', 'error'));
       });
+
+      // Ảnh phong bì do quản trị đổi được lấy từ web, không phụ thuộc máy đang xem.
+      getGateEvent().then(ev => { if (ev && typeof ev.photoEnvDataUrl === 'string' && ev.photoEnvDataUrl !== (eventData.photoEnvDataUrl || '')) { eventData.photoEnvDataUrl = ev.photoEnvDataUrl; saveStorage(STORAGE_KEY_EVENT, eventData); applyImages(); } }).catch(() => {});
 
       let wantAdmin = false;
       const params = new URLSearchParams(window.location.search);
@@ -1449,7 +1515,7 @@ export function initInvitation() {
       else if (params.get('admin') === '1' || location.hash === '#quan-tri') wantAdmin = true;
       setTimeout(() => {
         if (isOwner) return;
-        if (adminKey && backendOn()) tryUnlock(adminKey, !wantAdmin).then(ok => { if (!ok && wantAdmin) document.getElementById('adminKeyModal').classList.remove('hidden'); });
+        if (adminKey) tryUnlock(adminKey, !wantAdmin).then(ok => { if (!ok && wantAdmin) document.getElementById('adminKeyModal').classList.remove('hidden'); });
         else if (wantAdmin) document.getElementById('adminKeyModal').classList.remove('hidden');
       }, 900);
     })();
