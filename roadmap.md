@@ -9,3 +9,4 @@
 - [ ] Tải danh sách khách (Google Sheet) lên bản này: chờ chủ trang
 - [x] Thay ảnh bìa web bằng ảnh chủ trang gửi
 - [x] Thay ảnh bó hoa trên thiệp bằng ảnh chủ trang gửi
+- [x] Ảnh bìa hiện nguyên khổ gốc, không cắt
