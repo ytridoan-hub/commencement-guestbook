@@ -1,11 +1,11 @@
 {
-  "version": 1,
   "asset_id": "ec5d28e2-3b56-424d-8dec-44c2249a1580",
-  "project_id": "f4d0fbf7-d09d-4d99-8e38-df29f23b87a3",
-  "url": "/__l5e/assets-v1/ec5d28e2-3b56-424d-8dec-44c2249a1580/bouquet.jpg",
-  "r2_key": "a/v1/f4d0fbf7-d09d-4d99-8e38-df29f23b87a3/ec5d28e2-3b56-424d-8dec-44c2249a1580/bouquet.jpg",
-  "original_filename": "bouquet.jpg",
-  "size": 135451,
   "content_type": "image/jpeg",
-  "created_at": "2026-12-20T13:54:30Z"
+  "created_at": "2026-12-20T13:54:30Z",
+  "original_filename": "bouquet.jpg",
+  "project_id": "f146632b-1941-4203-b0b3-7f6cf78ffb79",
+  "r2_key": "a/v1/f146632b-1941-4203-b0b3-7f6cf78ffb79/ec5d28e2-3b56-424d-8dec-44c2249a1580/bouquet.jpg",
+  "size": 135451,
+  "url": "/__l5e/assets-v1/ec5d28e2-3b56-424d-8dec-44c2249a1580/bouquet.jpg",
+  "version": 1
 }
