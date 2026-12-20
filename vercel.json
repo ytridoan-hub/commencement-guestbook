@@ -1,0 +1,9 @@
+{
+  "framework": null,
+  "installCommand": "",
+  "buildCommand": "mkdir -p vercel-static",
+  "outputDirectory": "vercel-static",
+  "rewrites": [
+    { "source": "/(.*)", "destination": "https://commencement-guestbook.lovable.app/$1" }
+  ]
+}
