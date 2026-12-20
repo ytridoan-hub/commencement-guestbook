@@ -54,6 +54,8 @@ function Index() {
     <div
       ref={rootRef}
       className="relative flex min-h-[100dvh] flex-col justify-between selection:bg-limepastel selection:text-ink"
+      // The invitation script rewrites this markup, which a late hydration pass would report.
+      suppressHydrationWarning
       dangerouslySetInnerHTML={{ __html: markup }}
     />
   );
