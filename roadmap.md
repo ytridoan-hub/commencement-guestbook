@@ -12,3 +12,4 @@
 - [x] Thay ảnh bìa web bằng ảnh chủ trang gửi
 - [x] Thay ảnh bó hoa trên thiệp bằng ảnh chủ trang gửi
 - [x] Ảnh bìa hiện nguyên khổ gốc, không cắt
+- [x] Ảnh xem trước khi gửi link dùng ảnh chủ trang gửi
